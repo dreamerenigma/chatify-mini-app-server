@@ -1,0 +1,31 @@
+{
+  "name": "chatify-mini-app-server",
+  "version": "1.0.0",
+  "description": "Backend server for the Chatify Mini Apps platform, including app management, authentication, and real-time game sessions.",
+  "main": "dist/server.js",
+  "type": "module",
+  "private": true,
+  "engines": {"node": ">=22"},
+  "keywords": ["chatify", "mini-apps", "fastify", "firebase", "socket.io", "typescript", "tic-tac-toe"],
+  "scripts": {
+    "test": "tsx --test src/modules/games/tic-tac-toe/tic-tac-toe.engine.test.ts src/modules/realtime/sessions.gateway.test.ts src/modules/sessions/sessions.service.test.ts",
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.10",
+    "firebase-admin": "^14.7.0",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "socket.io-client": "^4.8.4",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

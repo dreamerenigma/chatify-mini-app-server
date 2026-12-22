@@ -1,0 +1,23 @@
+node_modules/
+dist/
+coverage/
+
+.env
+.env.*
+!.env.example
+
+*.log
+npm-debug.log*
+
+serviceAccountKey.json
+*-service-account.json
+firebase-adminsdk-*.json
+
+.idea/
+.vscode/
+.DS_Store
+
+# Private deployment secrets
+secrets/
+
+.agents
