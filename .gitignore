@@ -20,4 +20,6 @@ firebase-adminsdk-*.json
 # Private deployment secrets
 secrets/
 
+# AI agent skills
+skills-lock.json
 .agents

@@ -28,13 +28,13 @@ export const authenticate = async (request: FastifyRequest, reply: FastifyReply)
 
     request.firebaseUser = decodedToken;
   } catch (error: unknown) {
-    const firebaseError = error as {
-      code?: string;
-      message?: string;
-    };
+    const firebaseError = error as { code?: string; message?: string; };
 
-    request.log.error({code: firebaseError.code, message: firebaseError.message}, 'Firebase ID token verification failed');
+    request.log.error({ code: firebaseError.code, message: firebaseError.message}, 'Firebase ID token verification failed');
+    request.firebaseUser = null;
 
-    await reply.code(401).send({success: false, message: 'Invalid or expired authorization token'});
+    await reply.code(401).send({ success: false, message: 'Invalid or expired authorization token' });
+
+    return;
   }
 };
